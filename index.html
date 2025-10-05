@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ZAZAT PARPHAN - عطور الرفاهية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --gold1:#ffea9f; --gold2:#e2b53f; --dark:#0b0b0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"El Messiri",sans-serif;
+    background:var(--dark);
+    color:#eee;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
+
+  /* خلفية ذهبية متحركة */
+  #sparkle-bg{
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    z-index:-1;
+    background: radial-gradient(circle at 50% 30%, #121212 0%, #000 70%);
+    overflow:hidden;
+  }
+  .sparkle{
+    position:absolute;
+    width:3px; height:3px;
+    background: radial-gradient(circle,#ffea9f,rgba(255,234,159,0));
+    border-radius:50%;
+    opacity:0.7;
+    animation: moveSparkles linear infinite;
+  }
+  @keyframes moveSparkles{
+    0%{transform:translateY(0);opacity:0.7;}
+    100%{transform:translateY(-120vh);opacity:0;}
+  }
+
+  header{
+    background:#000;
+    padding:24px;
+    text-align:center;
+    border-bottom:2px solid var(--gold2);
+    box-shadow:0 0 18px rgba(226,181,63,0.12);
+    position:relative;
+    z-index:2;
+  }
+  header h1{
+    margin:0;
+    font-size:30px;
+    background:linear-gradient(45deg,var(--gold1),var(--gold2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+  .products{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    justify-content:center;
+    padding:40px 20px 100px;
+    position:relative;
+    z-index:2;
+  }
+
+  .product{
+    width:300px;
+    background:rgba(20,20,20,0.95);
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+    border:1px solid #222;
+    box-shadow:0 8px 22px rgba(0,0,0,0.6);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .product:hover{transform:translateY(-8px);box-shadow:0 12px 28px rgba(226,181,63,0.2);}
+  .product img{width:100%;height:320px;object-fit:cover;border-radius:10px;margin-bottom:12px;}
+  .product h3{color:var(--gold1);margin:8px 0 6px;font-size:1.1em;}
+  .product p.desc{color:#cfcfcf;font-size:0.95em;line-height:1.4;min-height:70px;}
+  .product p.price{color:#fff;font-weight:700;margin-top:10px;font-size:1.05em;}
+
+  .buy-btn{
+    margin-top:12px;
+    background:linear-gradient(45deg,var(--gold1),var(--gold2));
+    color:#111;border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .buy-btn:hover{background:linear-gradient(45deg,#fff4be,#f0d879);}
+
+  .whatsapp-float{
+    position:fixed;left:20px;bottom:20px;
+    width:60px;height:60px;border-radius:50%;
+    background:#25d366;display:flex;align-items:center;justify-content:center;
+    color:#fff;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,0.3);
+  }
+  .whatsapp-float i{font-size:24px;}
+
+  footer{
+    text-align:center;
+    padding:18px;
+    color:var(--gold2);
+    border-top:2px solid var(--gold2);
+    position:relative;
+    z-index:2;
+  }
+
+  @media (max-width:760px){
+    .product{width:90%;max-width:400px;}
+    .product img{height:260px;}
+  }
+</style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div id="sparkle-bg"></div>
+
+<header>
+  <h1>ZAZAT PARPHAN</h1>
+</header>
+
+<section class="products">
+
+  <div class="product">
+    <img src="oud-royal.jpg" alt="Oud Royal">
+    <h3>Oud Royal</h3>
+    <p class="desc">عطر ملكي يجسّد جوهر الفخامة الشرقية. يمتزج فيه العود النقي بالعنبر والمسك الأبيض ليمنح حضورًا عميقًا لا يُنسى. لمسة من التميز والإبهار في كل رشة.</p>
+    <p class="price">130 درهم</p>
+    <button class="buy-btn" onclick="openWhatsApp('Oud Royal')">شراء الآن</button>
+  </div>
+
+  <div class="product">
+    <img src="armani-code.jpg" alt="Armani Code Elixir">
+    <h3>Armani Code Elixir</h3>
+    <p class="desc">عطر أنيق للرجل العصري الذي يوازن بين الغموض والجاذبية. تتراقص فيه نغمات اللافندر والباتشولي مع قاعدة من الأخشاب والعنبر لتصنع توقيعًا لا يُقاوم.</p>
+    <p class="price">130 درهم</p>
+    <button class="buy-btn" onclick="openWhatsApp('Armani Code Elixir')">شراء الآن</button>
+  </div>
+
+  <div class="product">
+    <img src="malak.jpg" alt="Malak">
+    <h3>Malak</h3>
+    <p class="desc">تحفة عطرية بدون كحول تناسب النساء والرجال. نفحات العود واليوسفي والتوابل تمتزج في توليفة ناعمة تعبّر عن الجاذبية الدافئة وسحر الأصالة.</p>
+    <p class="price">130 درهم</p>
+    <button class="buy-btn" onclick="openWhatsApp('Malak')">شراء الآن</button>
+  </div>
+
+  <div class="product">
+    <img src="stronger-with-you.jpg" alt="Stronger With You">
+    <h3>Stronger With You</h3>
+    <p class="desc">عطر مفعم بالشغف والقوة، يجمع بين الكستناء والفانيليا واللافندر في مزيج حسي يعكس الثقة والدفء والرقي.</p>
+    <p class="price">130 درهم</p>
+    <button class="buy-btn" onclick="openWhatsApp('Stronger With You')">شراء الآن</button>
+  </div>
+
+</section>
+
+<a class="whatsapp-float" href="https://wa.me/21280591228?text=مرحبًا، أريد معرفة المزيد عن عطور ZAZAT PARPHAN" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+  <p>© 2025 جميع الحقوق محفوظة لـ ZAZAT PARPHAN</p>
+</footer>
+
+<script>
+function openWhatsApp(product){
+  const phone = '21280591228';
+  let msg = `مرحبًا 👋، أود طلب عطر ${product} من ZAZAT PARPHAN بسعر 130 درهم.`;
+  const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+}
+
+/* خلفية ذهبية متحركة */
+(function(){
+  const container = document.getElementById('sparkle-bg');
+  for(let i=0;i<50;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.width=s.style.height=(2+Math.random()*4)+'px';
+    s.style.animationDuration=(6+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*10)+'s';
+    container.appendChild(s);
+  }
+})();
+</script>
+
+</body>
+</html>
