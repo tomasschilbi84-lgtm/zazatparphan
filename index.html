@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ZAZAT PARPHAN - عطور الرفاهية</title>
+<title>ZAZAT PARFUM - عطور الفخامة والرقي</title>
 
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
 <style>
   :root{
-    --gold1:#ffea9f; --gold2:#e2b53f; --dark:#0b0b0b;
+    --gold1:#ffea9f; --gold2:#e2b53f; --dark:#070707;
+    --muted:#bfbfbf;
   }
   *{box-sizing:border-box}
   body{
@@ -17,184 +19,436 @@
     font-family:"El Messiri",sans-serif;
     background:var(--dark);
     color:#eee;
-    overflow-x:hidden;
-    position:relative;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
     min-height:100vh;
+    position:relative;
   }
 
-  /* خلفية ذهبية متحركة */
+  /* sparkle background */
   #sparkle-bg{
-    position:fixed; top:0; left:0; width:100%; height:100%;
-    z-index:-1;
-    background: radial-gradient(circle at 50% 30%, #121212 0%, #000 70%);
-    overflow:hidden;
+    position:fixed; inset:0; z-index:-2; overflow:hidden;
+    background: radial-gradient(circle at 50% 20%, #0d0d0d 0%, #000 65%);
   }
   .sparkle{
     position:absolute;
-    width:3px; height:3px;
     background: radial-gradient(circle,#ffea9f,rgba(255,234,159,0));
     border-radius:50%;
-    opacity:0.7;
-    animation: moveSparkles linear infinite;
+    opacity:0.8;
+    pointer-events:none;
+    animation: rise linear infinite;
   }
-  @keyframes moveSparkles{
-    0%{transform:translateY(0);opacity:0.7;}
-    100%{transform:translateY(-120vh);opacity:0;}
+  @keyframes rise{ from{ transform:translateY(0); } to{ transform:translateY(-120vh) scale(.8); opacity:0; } }
+
+  /* top welcome bar */
+  .topbar{
+    width:100%;
+    background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+    color:var(--gold1);
+    text-align:center;
+    padding:10px 12px;
+    border-bottom:1px solid rgba(226,181,63,0.12);
+    position:relative;
+    z-index:6;
+    overflow:hidden;
   }
+  .welcome-marquee{
+    display:inline-block;
+    font-weight:600;
+    letter-spacing:0.6px;
+    animation: marquee 12s linear infinite;
+    white-space:nowrap;
+  }
+  @keyframes marquee{ 0%{transform:translateX(100%);} 100%{transform:translateX(-100%);} }
 
   header{
-    background:#000;
-    padding:24px;
-    text-align:center;
-    border-bottom:2px solid var(--gold2);
-    box-shadow:0 0 18px rgba(226,181,63,0.12);
-    position:relative;
-    z-index:2;
+    padding:20px 14px;
+    text-align:center; z-index:5;
   }
   header h1{
-    margin:0;
-    font-size:30px;
+    margin:0; font-size:28px;
     background:linear-gradient(45deg,var(--gold1),var(--gold2));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   }
 
+  /* search */
+  .search-wrap{
+    display:flex; justify-content:center; padding:18px 14px 6px; gap:10px;
+    z-index:5;
+  }
+  .search {
+    width:100%; max-width:760px; display:flex; gap:10px; align-items:center;
+    background:rgba(255,255,255,0.03); border-radius:10px; padding:8px;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .search input{
+    background:transparent; border:none; outline:none; color:#fff;
+    font-size:16px; padding:8px; flex:1;
+  }
+  .search .count { color:var(--muted); font-size:14px; }
+
+  /* products grid */
   .products{
-    display:flex;
-    flex-wrap:wrap;
-    gap:28px;
-    justify-content:center;
-    padding:40px 20px 100px;
-    position:relative;
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+    gap:26px;
+    width:100%;
+    max-width:1200px;
+    margin:18px auto 60px;
+    padding:0 16px;
     z-index:2;
   }
 
-  .product{
-    width:300px;
-    background:rgba(20,20,20,0.95);
-    border-radius:12px;
-    padding:18px;
-    text-align:center;
-    border:1px solid #222;
-    box-shadow:0 8px 22px rgba(0,0,0,0.6);
-    transition:transform .25s, box-shadow .25s;
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));
+    border:1px solid rgba(255,255,255,0.03);
+    border-radius:14px; overflow:hidden; position:relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    transform-origin:center; transition:transform .35s, box-shadow .35s;
+    backdrop-filter: blur(4px);
   }
-  .product:hover{transform:translateY(-8px);box-shadow:0 12px 28px rgba(226,181,63,0.2);}
-  .product img{width:100%;height:320px;object-fit:cover;border-radius:10px;margin-bottom:12px;}
-  .product h3{color:var(--gold1);margin:8px 0 6px;font-size:1.1em;}
-  .product p.desc{color:#cfcfcf;font-size:0.95em;line-height:1.4;min-height:70px;}
-  .product p.price{color:#fff;font-weight:700;margin-top:10px;font-size:1.05em;}
+  .card:hover{ transform:translateY(-10px); box-shadow: 0 20px 50px rgba(226,181,63,0.12); }
 
-  .buy-btn{
-    margin-top:12px;
-    background:linear-gradient(45deg,var(--gold1),var(--gold2));
-    color:#111;border:none;
-    padding:10px 18px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:700;
+  .card .img{
+    width:100%; height:320px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.5));
   }
-  .buy-btn:hover{background:linear-gradient(45deg,#fff4be,#f0d879);}
+  .card .img img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s ease; }
+  .card:hover .img img{ transform:scale(1.05); }
 
-  .whatsapp-float{
-    position:fixed;left:20px;bottom:20px;
-    width:60px;height:60px;border-radius:50%;
-    background:#25d366;display:flex;align-items:center;justify-content:center;
-    color:#fff;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,0.3);
+  .card .body{ padding:14px; text-align:center; }
+  .title{ color:var(--gold1); font-weight:700; margin:6px 0; font-size:1.05rem; }
+  .desc{ color:var(--muted); font-size:0.95rem; min-height:68px; margin:6px 0 10px; line-height:1.45; }
+  .price{ color:#fff; font-weight:800; margin:6px 0 10px; }
+
+  .actions{ display:flex; gap:10px; justify-content:center; margin-top:8px; }
+  .btn{
+    padding:10px 14px; border-radius:8px; cursor:pointer; border:none; font-weight:700;
   }
-  .whatsapp-float i{font-size:24px;}
-
-  footer{
-    text-align:center;
-    padding:18px;
-    color:var(--gold2);
-    border-top:2px solid var(--gold2);
-    position:relative;
-    z-index:2;
+  .btn.detail{
+    background:transparent; color:var(--gold1); border:1px solid rgba(226,181,63,0.15);
+  }
+  .btn.buy{
+    background:linear-gradient(45deg,var(--gold1),var(--gold2)); color:#111;
   }
 
-  @media (max-width:760px){
-    .product{width:90%;max-width:400px;}
-    .product img{height:260px;}
+  /* popup modal */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center;
+    z-index:9999; padding:20px;
+  }
+  .modal{
+    width:100%; max-width:920px; background: linear-gradient(180deg,#0f0f0f,#070707);
+    border-radius:12px; overflow:hidden; display:flex; gap:18px; box-shadow:0 20px 60px rgba(0,0,0,0.8);
+  }
+  .modal .left{ flex:1; min-width:300px; max-height:80vh; overflow:hidden; }
+  .modal .left img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .modal .right{ flex:1; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+  .modal h3{ margin:0; color:var(--gold1); font-size:1.4rem; }
+  .modal p{ color:#ddd; line-height:1.6; margin-top:10px; }
+  .modal .modal-price{ font-weight:800; margin-top:12px; color:#fff; }
+  .modal .modal-actions{ display:flex; gap:12px; margin-top:18px; }
+  .modal .close{ position:absolute; top:10px; left:12px; color:#ddd; cursor:pointer; font-size:22px; }
+
+  /* social buttons vertical */
+  .social-fixed{
+    position:fixed; left:20px; bottom:20px; display:flex; gap:12px; flex-direction:column; z-index:9998;
+  }
+  .social-fixed a{
+    width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:#fff; box-shadow:0 10px 26px rgba(0,0,0,0.45); text-decoration:none;
+  }
+  .wh{ background:#25d366; }
+  .ig{ background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+  footer{ text-align:center; padding:18px; color:var(--gold2); border-top:1px solid rgba(226,181,63,0.08); }
+
+  /* small responsiveness */
+  @media (max-width:900px){
+    .modal{ flex-direction:column; max-height:90vh; }
+    .modal .left{ height:42vw; }
   }
 </style>
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
-<div id="sparkle-bg"></div>
+<div id="sparkle-bg" aria-hidden="true"></div>
+
+<!-- top welcome -->
+<div class="topbar">
+  <div class="welcome-marquee">🌸 مرحبًا بكم في ZAZAT PARFUM – عطور الفخامة والرقي</div>
+</div>
 
 <header>
-  <h1>ZAZAT PARPHAN</h1>
+  <h1>ZAZAT PARFUM</h1>
 </header>
 
-<section class="products">
-
-  <div class="product">
-    <img src="oud-royal.jpg" alt="Oud Royal">
-    <h3>Oud Royal</h3>
-    <p class="desc">عطر ملكي يجسّد جوهر الفخامة الشرقية. يمتزج فيه العود النقي بالعنبر والمسك الأبيض ليمنح حضورًا عميقًا لا يُنسى. لمسة من التميز والإبهار في كل رشة.</p>
-    <p class="price">130 درهم</p>
-    <button class="buy-btn" onclick="openWhatsApp('Oud Royal')">شراء الآن</button>
+<!-- search area -->
+<div class="search-wrap">
+  <div class="search" role="search" aria-label="بحث في المنتجات">
+    <input id="searchInput" type="search" placeholder="ابحث عن عطر بالاسم أو الوصف... (مثال: عود، Oud, Sauvage)" />
+    <div class="count" id="resultCount">عرض 7 منتجات</div>
   </div>
+</div>
 
-  <div class="product">
-    <img src="armani-code.jpg" alt="Armani Code Elixir">
-    <h3>Armani Code Elixir</h3>
-    <p class="desc">عطر أنيق للرجل العصري الذي يوازن بين الغموض والجاذبية. تتراقص فيه نغمات اللافندر والباتشولي مع قاعدة من الأخشاب والعنبر لتصنع توقيعًا لا يُقاوم.</p>
-    <p class="price">130 درهم</p>
-    <button class="buy-btn" onclick="openWhatsApp('Armani Code Elixir')">شراء الآن</button>
-  </div>
+<!-- products -->
+<section class="products" id="products">
 
-  <div class="product">
-    <img src="malak.jpg" alt="Malak">
-    <h3>Malak</h3>
-    <p class="desc">تحفة عطرية بدون كحول تناسب النساء والرجال. نفحات العود واليوسفي والتوابل تمتزج في توليفة ناعمة تعبّر عن الجاذبية الدافئة وسحر الأصالة.</p>
-    <p class="price">130 درهم</p>
-    <button class="buy-btn" onclick="openWhatsApp('Malak')">شراء الآن</button>
-  </div>
+  <!-- each card has data-name and data-desc for search & modal -->
+  <article class="card" data-name="Oud Royal" data-desc="عطر ملكي يجسّد جوهر الفخامة الشرقية. العود العنبر المسك الأبيض" tabindex="0">
+    <div class="img"><img src="oud-royal.jpg" alt="Oud Royal"></div>
+    <div class="body">
+      <div class="title">Oud Royal</div>
+      <div class="desc">عطر ملكي يجسّد جوهر الفخامة الشرقية. يمتزج فيه العود النقي بالعنبر والمسك الأبيض ليمنح حضورًا عميقًا لا يُنسى.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Oud Royal">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Oud Royal">شراء الآن</button>
+      </div>
+    </div>
+  </article>
 
-  <div class="product">
-    <img src="stronger-with-you.jpg" alt="Stronger With You">
-    <h3>Stronger With You</h3>
-    <p class="desc">عطر مفعم بالشغف والقوة، يجمع بين الكستناء والفانيليا واللافندر في مزيج حسي يعكس الثقة والدفء والرقي.</p>
-    <p class="price">130 درهم</p>
-    <button class="buy-btn" onclick="openWhatsApp('Stronger With You')">شراء الآن</button>
-  </div>
+  <article class="card" data-name="Armani Code Elixir" data-desc="عطر أنيق نغمات اللافندر الباتشولي الأخشاب والعنبر" tabindex="0">
+    <div class="img"><img src="armani-code.jpg" alt="Armani Code Elixir"></div>
+    <div class="body">
+      <div class="title">Armani Code Elixir</div>
+      <div class="desc">عطر أنيق للرجل العصري الذي يوازن بين الغموض والجاذبية. تتراقص فيه نغمات اللافندر والباتشولي مع قاعدة من الأخشاب والعنبر.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Armani Code Elixir">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Armani Code Elixir">شراء الآن</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-name="Malak" data-desc="عطر بدون كحول نفحات العود اليوسفي التوابل" tabindex="0">
+    <div class="img"><img src="malak.jpg" alt="Malak"></div>
+    <div class="body">
+      <div class="title">Malak</div>
+      <div class="desc">تحفة عطرية بدون كحول تناسب النساء والرجال. نفحات العود واليوسفي والتوابل تمتزج في توليفة ناعمة تعبّر عن الجاذبية الدافئة وسحر الأصالة.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Malak">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Malak">شراء الآن</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-name="Stronger With You" data-desc="كستناء سكر مريمية لافندر فانيليا" tabindex="0">
+    <div class="img"><img src="stronger-with-you.jpg" alt="Stronger With You"></div>
+    <div class="body">
+      <div class="title">Stronger With You</div>
+      <div class="desc">عطر مفعم بالشغف والقوة، يجمع بين الكستناء والفانيليا واللافندر في مزيج حسي يعكس الثقة والدفء والرقي.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Stronger With You">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Stronger With You">شراء الآن</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- new products -->
+  <article class="card" data-name="Sauvage Dior" data-desc="برغموت فلفل لافندر عنبر فانيليا" tabindex="0">
+    <div class="img"><img src="sauvage.webp" alt="Sauvage Dior"></div>
+    <div class="body">
+      <div class="title">Sauvage Dior</div>
+      <div class="desc">عطر ذكوري قوي وجريء يعكس روح الحرية والانطلاق. مزيج من البرغموت والفلفل واللافندر مع قاعدة من العنبر والفانيليا.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Sauvage Dior">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Sauvage Dior">شراء الآن</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-name="Bois Noir" data-desc="أخشاب داكنة زهور بيضاء غموض التفرد" tabindex="0">
+    <div class="img"><img src="BOIS-NOIR-Photo-Prestige.webp" alt="Bois Noir"></div>
+    <div class="body">
+      <div class="title">Bois Noir</div>
+      <div class="desc">عطر فاخر يجمع بين الأخشاب الداكنة ولمسة من الزهور البيضاء. يناسب الرجال والنساء الباحثين عن التفرد والغموض الأنيق.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Bois Noir">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Bois Noir">شراء الآن</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-name="Poême Lancôme" data-desc="فانيليا زهور بيضاء عسل رقة وشاعرية" tabindex="0">
+    <div class="img"><img src="poeme.webp" alt="Poême Lancôme"></div>
+    <div class="body">
+      <div class="title">Poême Lancôme</div>
+      <div class="desc">عطر أنثوي شاعري يجسد الرقة والقوة مع مزيج من الفانيليا والزهور البيضاء والعسل.</div>
+      <div class="price">130 درهم</div>
+      <div class="actions">
+        <button class="btn detail" data-name="Poême Lancôme">عرض التفاصيل</button>
+        <button class="btn buy" data-name="Poême Lancôme">شراء الآن</button>
+      </div>
+    </div>
+  </article>
 
 </section>
 
-<a class="whatsapp-float" href="https://wa.me/21280591228?text=مرحبًا، أريد معرفة المزيد عن عطور ZAZAT PARPHAN" target="_blank">
-  <i class="fab fa-whatsapp"></i>
-</a>
+<!-- social -->
+<div class="social-fixed" aria-hidden="false">
+  <a class="wh" title="واتساب" href="https://wa.me/212780591228?text=مرحبًا، أريد معرفة المزيد عن عطور ZAZAT PARFUM" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a class="ig" title="انستغرام" href="https://www.instagram.com/chugo_38/" target="_blank" rel="noopener">
+    <i class="fab fa-instagram"></i>
+  </a>
+</div>
+
+<!-- modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-hidden="true">
+  <div class="modal" role="document" aria-modal="true">
+    <div class="left"><img id="modalImg" src="" alt=""></div>
+    <div class="right">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-price" id="modalPrice">130 درهم</div>
+      </div>
+      <div>
+        <div class="modal-actions">
+          <button class="btn buy" id="modalBuy">شراء عبر واتساب</button>
+          <button class="btn detail" id="modalClose">إغلاق</button>
+        </div>
+      </div>
+    </div>
+    <div class="close" id="modalX" title="إغلاق">✕</div>
+  </div>
+</div>
 
 <footer>
-  <p>© 2025 جميع الحقوق محفوظة لـ ZAZAT PARPHAN</p>
+  <p>© 2025 جميع الحقوق محفوظة لـ ZAZAT PARFUM</p>
 </footer>
 
 <script>
+/* sparkles setup */
+(function(){
+  const container = document.getElementById('sparkle-bg');
+  if(!container) return;
+  for(let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const size = 2 + Math.random()*5;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.animationDuration = (8 + Math.random()*14) + 's';
+    s.style.animationDelay = (-Math.random()*10) + 's';
+    s.style.opacity = 0.35 + Math.random()*0.65;
+    container.appendChild(s);
+  }
+})();
+
+/* search (search both name & desc) */
+const searchInput = document.getElementById('searchInput');
+const resultCount = document.getElementById('resultCount');
+const cards = Array.from(document.querySelectorAll('.card'));
+
+function updateCount(n){
+  resultCount.textContent = `عرض ${n} منتج${n===1?'':'ات'}`;
+}
+
+function filterProducts(q){
+  q = q.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(card=>{
+    const name = card.dataset.name.toLowerCase();
+    const desc = card.dataset.desc.toLowerCase();
+    if(!q || name.includes(q) || desc.includes(q)){
+      card.style.display = '';
+      shown++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  updateCount(shown);
+}
+
+searchInput.addEventListener('input', (e)=>{
+  filterProducts(e.target.value);
+});
+
+/* modal logic */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalBuy = document.getElementById('modalBuy');
+const modalClose = document.getElementById('modalClose');
+const modalX = document.getElementById('modalX');
+
+function openModal(card){
+  const img = card.querySelector('img').src;
+  const name = card.dataset.name;
+  const desc = card.dataset.desc;
+  modalImg.src = img;
+  modalImg.alt = name;
+  modalTitle.textContent = name;
+  modalDesc.textContent = card.querySelector('.desc').textContent || desc;
+  modalBuy.dataset.name = name;
+  modalBackdrop.style.display = 'flex';
+  modalBackdrop.setAttribute('aria-hidden','false');
+}
+
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+  modalBackdrop.setAttribute('aria-hidden','true');
+}
+
+/* attach detail buttons */
+document.querySelectorAll('.btn.detail').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const name = e.currentTarget.dataset.name;
+    const card = cards.find(c=> c.dataset.name === name);
+    if(card) openModal(card);
+  });
+});
+
+/* buy buttons (in-card) */
+document.querySelectorAll('.btn.buy').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const name = e.currentTarget.dataset.name || e.currentTarget.dataset.name;
+    if(name){
+      openWhatsApp(name);
+    }
+  });
+});
+
+/* modal buy */
+modalBuy.addEventListener('click', ()=>{
+  const name = modalBuy.dataset.name;
+  if(name) openWhatsApp(name);
+});
+
+/* modal close */
+modalClose.addEventListener('click', closeModal);
+modalX.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=>{
+  if(e.target === modalBackdrop) closeModal();
+});
+
+/* open whatsapp */
 function openWhatsApp(product){
-  const phone = '21280591228';
-  let msg = `مرحبًا 👋، أود طلب عطر ${product} من ZAZAT PARPHAN بسعر 130 درهم.`;
+  const phone = '212780591228';
+  let msg = `مرحبًا 👋، أود طلب عطر ${product} من ZAZAT PARFUM بسعر 130 درهم.`;
   const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
 }
 
-/* خلفية ذهبية متحركة */
-(function(){
-  const container = document.getElementById('sparkle-bg');
-  for(let i=0;i<50;i++){
-    const s = document.createElement('div');
-    s.className='sparkle';
-    s.style.left=Math.random()*100+'%';
-    s.style.top=Math.random()*100+'%';
-    s.style.width=s.style.height=(2+Math.random()*4)+'px';
-    s.style.animationDuration=(6+Math.random()*12)+'s';
-    s.style.animationDelay=(-Math.random()*10)+'s';
-    container.appendChild(s);
-  }
-})();
+/* initialize count */
+updateCount(cards.length);
+
+/* keyboard accessibility: open modal on Enter when card focused */
+cards.forEach(card=>{
+  card.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') openModal(card);
+  });
+});
 </script>
 
 </body>
